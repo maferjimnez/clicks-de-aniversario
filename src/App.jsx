@@ -13,20 +13,28 @@ import img7 from "./assets/7.png";
 import img8 from "./assets/8.png";
 import img9 from "./assets/9.png";
 
-const phrases = ["te adoro, Rodri", "quiero vernos crecer por siempre", "I LOVE MY BABYBOYWIFE!!!", "después de todo, qué gusto estar vivos, y juntos", "ay Rodrigo, que lindo es tenerte en mi vida", "quiero dormir todas las siestas contigo y ver todas las películas contigo y cocinar todas las recetas contigo y vivir todas las vidas contigo" ];
+const phrases = ["te adoro, Rodrigooooo", "quiero vernos crecer por siempre", "I LOVE MY BABYBOYWIFE!!!", "después de todo, qué gusto estar vivos, y juntos", "ay Rodrigo, que lindo es tenerte en mi vida", "quiero dormir todas las siestas contigo y ver todas las películas contigo y cocinar todas las recetas contigo y vivir todas las vidas contigo" ];
 const images = [heart, img1037, kiss, img1, img2, img3, img4, img5, img6, img7, img8, img9];
+
+const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
 
 export default function App() {
   const [showing, setShowing] = useState("text");
   const [phrase, setPhrase] = useState("FELIZ PRIMER ANIVERSARIO! <333");
   const [image, setImage] = useState(images[0]);
+  const [imgQueue, setImgQueue] = useState(() => shuffle(images));
+  const [phraseQueue, setPhraseQueue] = useState(() => shuffle(phrases));
 
   const changeVibe = () => {
     if (showing === "text") {
-      setImage(images[Math.floor(Math.random() * images.length)]);
+      const queue = imgQueue.length ? imgQueue : shuffle(images);
+      setImage(queue[0]);
+      setImgQueue(queue.slice(1));
       setShowing("image");
     } else {
-      setPhrase(phrases[Math.floor(Math.random() * phrases.length)]);
+      const queue = phraseQueue.length ? phraseQueue : shuffle(phrases);
+      setPhrase(queue[0]);
+      setPhraseQueue(queue.slice(1));
       setShowing("text");
     }
   }
